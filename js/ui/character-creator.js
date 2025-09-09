@@ -16,11 +16,7 @@ export class CharacterCreator {
         // Initialize notification system
         this.initNotificationSystem();
         
-        // TESTE IMEDIATO DE NOTIFICAÇÃO
-        setTimeout(() => {
-            console.log('🧪 Testing notification system...');
-            this.showNotification('TESTE: Sistema inicializado!', 'info', 5000);
-        }, 1000);
+    // Removed immediate test notification to avoid duplicate startup notices
         
         this.locations = ['Estados Unidos', 'Canadá', 'América Latina', 'Reino Unido', 'Europa', 'África', 'Coreia do Sul', 'Japão', 'Oceania'];
         this.roles = ['Cantor(a)', 'Rapper', 'Guitarrista', 'Baterista', 'Tecladista', 'DJ'];

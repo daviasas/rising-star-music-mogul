@@ -543,35 +543,81 @@ export class InterfaceManager {
     }
     
     showNotification(message, type = 'info', duration = 5000) {
-        const id = Date.now().toString();
-        const notification = {
-            id,
-            message,
-            type,
-            timestamp: Date.now()
-        };
-        
+        // Deduplicate: if a notification with same message+type was shown recently, coalesce instead of adding duplicate
+        const key = `${type}::${message}`;
+        const now = Date.now();
+        this._recentNotifications = this._recentNotifications || new Map();
+
+        const recent = this._recentNotifications.get(key);
+        if (recent && (now - recent.timestamp) < 5000) {
+            // Increment count on existing notification element if present
+            const elem = document.querySelector(`.notification[data-key="${encodeURIComponent(key)}"]`);
+            if (elem) {
+                let countEl = elem.querySelector('.notification-count');
+                if (!countEl) {
+                    countEl = document.createElement('span');
+                    countEl.className = 'notification-count';
+                    countEl.textContent = '×2';
+                    elem.querySelector('.notification-content').appendChild(countEl);
+                } else {
+                    const match = countEl.textContent.match(/×(\d+)/);
+                    const n = match ? parseInt(match[1], 10) + 1 : 2;
+                    countEl.textContent = `×${n}`;
+                }
+            }
+            // Update timestamp and return existing id
+            this._recentNotifications.set(key, { timestamp: now, id: recent.id });
+            return recent.id;
+        }
+
+        // Create new notification
+        const id = now.toString();
+        const notification = { id, message, type, timestamp: now };
+
+        // Keep small queue of notifications
+        this.notifications = this.notifications || [];
         this.notifications.push(notification);
-        this.renderNotification(notification);
-        
+
+        // Store recent map for dedupe
+        this._recentNotifications.set(key, { timestamp: now, id });
+
+        this.renderNotification(notification, key);
+
         // Auto-remove after duration
         if (duration > 0) {
             setTimeout(() => {
                 this.removeNotification(id);
+                // cleanup recent map entries older than window
+                try {
+                    for (const [k, v] of this._recentNotifications) {
+                        if ((Date.now() - v.timestamp) > 10000) this._recentNotifications.delete(k);
+                    }
+                } catch (er) { /* ignore */ }
             }, duration);
         }
-        
+
+        // Limit concurrent notifications to 3
+        try {
+            const container = document.getElementById('notificationContainer');
+            if (container && container.children.length > 3) {
+                // remove oldest
+                const first = container.children[0];
+                if (first) first.remove();
+            }
+        } catch (er) { /* ignore */ }
+
         return id;
     }
     
-    renderNotification(notification) {
+    renderNotification(notification, key) {
         const container = document.getElementById('notificationContainer');
         if (!container) return;
-        
+
         const notificationElement = document.createElement('div');
         notificationElement.className = `notification notification-${notification.type}`;
         notificationElement.dataset.id = notification.id;
-        
+        if (key) notificationElement.dataset.key = encodeURIComponent(key);
+
         notificationElement.innerHTML = `
             <div class="notification-content">
                 <span class="notification-icon">${this.getNotificationIcon(notification.type)}</span>
@@ -579,9 +625,14 @@ export class InterfaceManager {
             </div>
             <button class="notification-close">×</button>
         `;
-        
+
+        // Close button handler
+        notificationElement.querySelector('.notification-close')?.addEventListener('click', () => {
+            this.removeNotification(notification.id);
+        });
+
         container.appendChild(notificationElement);
-        
+
         // Animate in
         setTimeout(() => {
             notificationElement.classList.add('show');

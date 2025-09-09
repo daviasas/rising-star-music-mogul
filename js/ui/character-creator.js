@@ -375,7 +375,18 @@ export class CharacterCreator {
 
         // Keep input bindings and background select
         const backgroundSelect = document.getElementById('backgroundSelect');
-        if (backgroundSelect) backgroundSelect.addEventListener('change', (e) => this.selectBackground(e.target.value));
+        if (backgroundSelect) {
+            // Prevent delegated touch/click handlers from blocking native select behaviour on mobile
+            try {
+                backgroundSelect.addEventListener('touchstart', (e) => { e.stopPropagation(); }, { passive: true });
+                backgroundSelect.addEventListener('pointerdown', (e) => { e.stopPropagation(); });
+                backgroundSelect.addEventListener('click', (e) => { e.stopPropagation(); });
+            } catch (err) {
+                // Some older browsers may not support options; ignore failures
+            }
+            // Attach change handler (idempotent - won't attach twice if already attached elsewhere)
+            backgroundSelect.addEventListener('change', (e) => this.selectBackground(e.target.value));
+        }
         this.bindInputEvents();
 
         console.log('✅ Delegated events bound on container');

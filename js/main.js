@@ -172,6 +172,32 @@ function hideLoadingScreen() {
     }
 }
 
+// Expose to global scope so other modules can call these helpers (game-engine expects window.hideLoadingScreen)
+try {
+    if (typeof window !== 'undefined') {
+        window.showLoadingScreen = showLoadingScreen;
+        window.hideLoadingScreen = hideLoadingScreen;
+        window.showErrorScreen = showErrorScreen;
+    }
+} catch (err) {
+    console.warn('⚠️ Could not attach loading helpers to window:', err);
+}
+
+// Fallback: if loading screen still visible after 12s, hide it and reveal main menu (best-effort)
+setTimeout(() => {
+    try {
+        const ls = document.getElementById('loadingScreen');
+        if (ls && ls.style.display !== 'none') {
+            console.warn('⚠️ Fallback: loading screen still visible after timeout - forcing hide');
+            hideLoadingScreen();
+            const mm = document.getElementById('mainMenu');
+            if (mm) mm.style.display = 'block';
+        }
+    } catch (err) {
+        console.error('❌ Fallback hideLoadingScreen error:', err);
+    }
+}, 12000);
+
 function showErrorScreen(message) {
     hideLoadingScreen();
     

@@ -562,15 +562,10 @@ export class RisingStarGame {
         }
     }
     
-    hideLoadingScreen() {
-        const loadingScreen = document.getElementById('loadingScreen');
-        if (loadingScreen) {
-            loadingScreen.style.opacity = '0';
-            setTimeout(() => {
-                loadingScreen.style.display = 'none';
-            }, 500);
-        }
-    }
+    // Use global hideLoadingScreen helper (defined in js/main.js) instead of duplicate implementation
+    // This prevents conflicts where multiple modules attempt to control the same DOM element
+    // and avoids situations where the loading screen remains visible due to scope issues.
+    // If needed, call window.hideLoadingScreen() safely where appropriate.
     
     showError(message) {
         const errorDiv = document.createElement('div');

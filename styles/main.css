@@ -1297,6 +1297,28 @@ COMENTADO - CONFLITO COM COMPONENTS.CSS
     }
     
     .bottom-section .continue-btn {
+
+    /* Ensure correct horizontal layout and button order on small screens */
+}
+
+/* Fix: make background buttons keep Back at left and Continue at right on narrow viewports */
+@media (max-width: 768px) {
+    .background-buttons {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+
+    .background-buttons .back-btn {
+        order: 0 !important; /* left */
+        margin-right: 8px !important;
+    }
+
+    .background-buttons .continue-btn {
+        order: 1 !important; /* right */
+        margin-left: 8px !important;
+    }
+}
         align-self: stretch;
         min-width: auto;
         padding: 16px 24px;

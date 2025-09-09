@@ -400,7 +400,7 @@
     <div id="characterCreation" class="screen" style="display: none;">
         <div class="creation-container">
             <!-- Step 1: Profile (LAYOUT CORRIGIDO) -->
-            <div id="profile-step" class="creation-step" style="display: flex; flex-direction: column; height: 100vh; max-height: 100vh; overflow: hidden; padding: 0; box-sizing: border-box;">
+            <div id="profile-step" class="creation-step" style="display:flex; flex-direction:column; min-height:100vh; overflow:auto; padding:0; box-sizing:border-box;">
                 <div class="step-header" style="flex-shrink: 0; padding: 16px 16px 8px; border-bottom: 1px solid rgba(255,255,255,0.1); position: relative;">
                     <button class="back-btn" id="profileBack" style="position: absolute; left: 16px; top: 16px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: 500; text-align: center; transition: all 0.3s ease; backdrop-filter: blur(5px);">Voltar</button>
                     <h1 class="step-title" style="margin: 0; font-size: 24px; font-weight: 700; color: #fff; text-align: center;">Perfil</h1>
@@ -523,7 +523,7 @@
                 </div>
                 
                 <!-- Footer FIXO -->
-                <div class="bottom-section" style="flex-shrink: 0; padding: 16px; border-top: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3);">
+                <div class="bottom-section" style="flex-shrink:0; padding:16px; border-top:1px solid rgba(255,255,255,0.1); background:rgba(0,0,0,0.3); position:sticky; bottom:0; z-index:20;">
                     <button class="continue-btn" id="profileContinue" style="width: 100%; padding: 12px 24px; background: linear-gradient(135deg, #ffd700, #daa520); border: none; color: #000; font-weight: 600; border-radius: 6px; cursor: pointer; font-size: 16px; text-align: center; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);">Continuar</button>
                 </div>
             </div>
@@ -536,7 +536,7 @@
             </style>
 
             <!-- Step 2: Background Story (LAYOUT CORRIGIDO) -->
-            <div id="background-step" class="creation-step" style="display: none; flex-direction: column; height: 100vh; max-height: 100vh; overflow: hidden; padding: 0; box-sizing: border-box;">
+            <div id="background-step" class="creation-step" style="display:none; flex-direction:column; min-height:100vh; overflow:auto; padding:0; box-sizing:border-box;">
                 <div class="step-header" style="flex-shrink: 0; padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.1);">
                     <h1 class="step-title" style="margin: 0; font-size: 24px; font-weight: 700; color: #fff; text-align: center;">História de Fundo</h1>
                 </div>
@@ -588,7 +588,7 @@
                 </div>
 
                 <!-- Footer FIXO -->
-                <div class="bottom-section background-buttons" style="flex-shrink: 0; padding: 16px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; gap: 16px; background: rgba(0,0,0,0.3);">
+                <div class="bottom-section background-buttons" style="flex-shrink:0; padding:16px; border-top:1px solid rgba(255,255,255,0.1); display:flex; justify-content:space-between; gap:16px; background:rgba(0,0,0,0.3); position:sticky; bottom:0; z-index:20;">
                     <button class="back-btn" id="backgroundBack" style="flex: 1; padding: 12px 24px; background: linear-gradient(135deg, #666666, #444444); border: none; color: #fff; font-weight: 600; border-radius: 6px; cursor: pointer; font-size: 16px; text-align: center; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(102, 102, 102, 0.3);">Voltar</button>
                     <button class="continue-btn" id="backgroundContinue" style="flex: 1; padding: 12px 24px; background: linear-gradient(135deg, #ffd700, #daa520); border: none; color: #000; font-weight: 600; border-radius: 6px; cursor: pointer; font-size: 16px; text-align: center; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);">Continuar</button>
                 </div>
@@ -640,8 +640,8 @@
             </style>
 
             <!-- Step 3: Skills (LAYOUT SCROLL FIXO) -->
-            <div id="skills-step" class="creation-step" style="display: none; flex-direction: column; height: 100vh; overflow: hidden;">
-                <div class="skills-container" style="display: flex; flex-direction: column; height: 100%; overflow: hidden;">
+            <div id="skills-step" class="creation-step" style="display:none; flex-direction:column; min-height:100vh; overflow:auto;">
+                <div class="skills-container" style="display:flex; flex-direction:column; height:auto; overflow:auto;">
                     
                     <!-- Header FIXO -->
                     <div class="step-header" style="flex-shrink: 0; padding: 20px 16px 10px; border-bottom: 1px solid rgba(255,255,255,0.1);">
@@ -653,7 +653,7 @@
                     </div>
 
                     <!-- Content com layout fixo -->
-                    <div class="skills-content" style="flex: 1; display: flex; flex-direction: column; overflow: hidden; padding: 0;">
+                    <div class="skills-content" style="flex:1; display:flex; flex-direction:column; overflow:auto; padding:0;">
                         
                         <!-- Pontos disponíveis - FIXO NO TOPO -->
                         <div class="points-section" style="flex-shrink: 0; padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.05);">
@@ -746,7 +746,7 @@
                     </div>
 
                     <!-- Footer FIXO -->
-                    <div class="bottom-section background-buttons" style="flex-shrink: 0; padding: 16px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; gap: 16px; background: rgba(0,0,0,0.3);">
+                    <div class="bottom-section background-buttons" style="flex-shrink:0; padding:16px; border-top:1px solid rgba(255,255,255,0.1); display:flex; gap:16px; background:rgba(0,0,0,0.3); position:sticky; bottom:0; z-index:20;">
                         <button class="back-btn" onclick="window.characterCreator?.previousStep()" style="width: calc(50% - 8px); padding: 12px 24px; background: linear-gradient(135deg, #666666, #444444); border: none; color: #fff; font-weight: 600; border-radius: 6px; cursor: pointer; font-size: 16px; text-align: center; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(102, 102, 102, 0.3);">Voltar</button>
                         <button class="continue-btn" id="startGameBtn" onclick="window.characterCreator?.startGame()" style="width: calc(50% - 8px); padding: 12px 24px; background: linear-gradient(135deg, #ffd700, #daa520); border: none; color: #000; font-weight: 600; border-radius: 6px; cursor: pointer; font-size: 16px; text-align: center; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);">Começar Jogo</button>
                     </div>

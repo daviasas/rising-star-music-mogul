@@ -465,6 +465,22 @@ export class CharacterCreator {
             currentStepElement.style.visibility = 'visible';
             currentStepElement.style.opacity = '1';
             console.log(`✅ Step ${stepNumber} display set to flex with full visibility`);
+            // Ensure the newly shown step is visible on small screens (mobile viewport/keyboard)
+            try {
+                // Scroll the step into view and also scroll the container to top to avoid partial clipping
+                currentStepElement.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+                const container = document.getElementById('characterCreation');
+                if (container) container.scrollTop = 0;
+
+                // Focus first focusable element to help mobile browsers adjust viewport
+                const focusable = currentStepElement.querySelector('input, select, textarea, button');
+                if (focusable) {
+                    focusable.focus({ preventScroll: true });
+                    console.log('🔎 Focused first element in step to help mobile viewport:', focusable);
+                }
+            } catch (err) {
+                console.warn('⚠️ scrollIntoView/focus failed:', err);
+            }
             
             // Force visibility check
             setTimeout(() => {
